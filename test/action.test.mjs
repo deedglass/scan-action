@@ -432,7 +432,9 @@ test('badge: a static shields.io line and the endpoint body, in the CLI\'s colou
   assert.deepEqual(Object.keys(BADGE_COLORS), ['A', 'B', 'C', 'D', 'F']);
   const summary = render(good(), { comment: false });
   assert.ok(summary.includes(badgeLine('D')), 'the job summary has the line to paste');
-  assert.ok(!render(good()).includes('img.shields.io'), 'the comment stays short: no badge');
+  const commentHosts = [...render(good()).matchAll(/https?:\/\/[^\s)]+/g)].map((m) => new URL(m[0]).hostname);
+  assert.ok(!commentHosts.includes('img.shields.io'), 'the comment stays short: no badge');
+  assert.ok(!render(good()).includes(badgeLine('D')), 'the comment stays short: no badge');
   assert.ok(text('README.md').includes('https://img.shields.io/badge/agent%20blast%20radius-'), 'README shows the badge line');
 });
 
